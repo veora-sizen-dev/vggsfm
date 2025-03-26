@@ -25,7 +25,8 @@ conda install pytorch3d=0.7.5 -c pytorch3d
 
 # Install pip packages
 pip install hydra-core --upgrade
-pip install omegaconf opencv-python einops visdom tqdm scipy plotly scikit-learn imageio[ffmpeg] gradio trimesh huggingface_hub
+# Newer versions of scipy have conflicts with numpy ufunc, need to limit the version of scipy. 
+pip install omegaconf opencv-python einops visdom tqdm scipy==1.10.1 plotly scikit-learn imageio[ffmpeg] gradio trimesh huggingface_hub
 
 # Install LightGlue
 git clone https://github.com/jytime/LightGlue.git dependency/LightGlue
@@ -34,6 +35,8 @@ cd dependency/LightGlue/
 python -m pip install -e .  # editable mode
 cd ../../
 
+# Numpy 2.0.1 is not properly removed during the installation of numpy <2
+pip uninstall numpy
 # Force numpy <2
 pip install numpy==1.26.3
 
